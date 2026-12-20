@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTU B.E. Study Materials</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge">VTU</span>
+        <h1>B.E. Study Materials</h1>
+      </div>
+      <div class="nav-actions">
+        <button id="browseTabBtn" class="pill-btn active">Browse Notes</button>
+        <button id="uploadTabBtn" class="pill-btn primary">+ Upload Material</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Browse Section -->
+    <section id="browseSection">
+      <div class="hero">
+        <h2>Find & Download VTU Notes</h2>
+        <p>Filter by branch, semester, scheme, or search by subject code.</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-card">
+        <input type="text" id="searchInput" placeholder="Search subject name or code (e.g., BCS301, DSA)..." />
+        <select id="filterBranch">
+          <option value="ALL">All Branches</option>
+          <option value="CSE">Computer Science (CSE)</option>
+          <option value="ISE">Information Science (ISE)</option>
+          <option value="ECE">Electronics & Comm. (ECE)</option>
+          <option value="EEE">Electrical & Electronics (EEE)</option>
+          <option value="ME">Mechanical (ME)</option>
+          <option value="CV">Civil (CV)</option>
+          <option value="AI/ML">AI & ML</option>
+        </select>
+        <select id="filterSem">
+          <option value="ALL">All Semesters</option>
+          <option value="1">1st Sem (P/C Cycle)</option>
+          <option value="2">2nd Sem (P/C Cycle)</option>
+          <option value="3">3rd Semester</option>
+          <option value="4">4th Semester</option>
+          <option value="5">5th Semester</option>
+          <option value="6">6th Semester</option>
+          <option value="7">7th Semester</option>
+          <option value="8">8th Semester</option>
+        </select>
+        <select id="filterType">
+          <option value="ALL">All Types</option>
+          <option value="Notes">Lecture Notes</option>
+          <option value="PYQ">Previous Year Papers</option>
+          <option value="Lab">Lab Manual</option>
+          <option value="Syllabus">Syllabus</option>
+        </select>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-bar">
+        <span id="resultsCount">Loading materials...</span>
+      </div>
+
+      <!-- Materials Grid -->
+      <div id="materialsGrid" class="grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No study materials found</h3>
+        <p>Try clearing your filters or upload a new file using the button above.</p>
+      </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="uploadSection" class="hidden">
+      <div class="upload-card">
+        <h2>Upload Study Material</h2>
+        <p class="subtitle">Uploaded files are saved to the shared server so all students can view and download them.</p>
+
+        <form id="uploadForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="subjectTitle">Material Title *</label>
+              <input type="text" id="subjectTitle" placeholder="e.g., Data Structures Module 1 Notes" required />
+            </div>
+            <div class="form-group">
+              <label for="subjectCode">Subject Code *</label>
+              <input type="text" id="subjectCode" placeholder="e.g., BCS304" required />
+            </div>
+          </div>
+
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label for="branch">Branch *</label>
+              <select id="branch" required>
+                <option value="CSE">CSE</option>
+                <option value="ISE">ISE</option>
+                <option value="ECE">ECE</option>
+                <option value="EEE">Electrical & Electronics (EEE)</option>
+                <option value="ME">Mechanical</option>
+                <option value="CV">Civil</option>
+                <option value="AI/ML">AI & ML</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="semester">Semester *</label>
+              <select id="semester" required>
+                <option value="1">1st Sem</option>
+                <option value="2">2nd Sem</option>
+                <option value="3" selected>3rd Sem</option>
+                <option value="4">4th Sem</option>
+                <option value="5">5th Sem</option>
+                <option value="6">6th Sem</option>
+                <option value="7">7th Sem</option>
+                <option value="8">8th Sem</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="materialType">Type *</label>
+              <select id="materialType" required>
+                <option value="Notes">Lecture Notes</option>
+                <option value="PYQ">Previous Year Paper</option>
+                <option value="Lab">Lab Manual</option>
+                <option value="Syllabus">Syllabus</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="scheme">Scheme</label>
+            <select id="scheme">
+              <option value="2025 Scheme" selected>2025 Scheme</option>
+              <option value="2022 Scheme">2022 Scheme</option>
+              <option value="2021 Scheme">2021 Scheme</option>
+              <option value="2018 Scheme">2018 Scheme</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fileInput">Select File (PDF, DOC, PPT, ZIP) *</label>
+            <div class="file-drop-area" id="dropArea">
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.txt" required />
+              <p id="fileNameDisplay">Click to choose a file or drag and drop here</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancelUploadBtn" class="pill-btn">Cancel</button>
+            <button type="submit" id="submitBtn" class="pill-btn primary">Upload & Save</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
